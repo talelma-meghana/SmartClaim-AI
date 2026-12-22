@@ -1,0 +1,1 @@
+"""SmartClaim AI application package."""

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartClaim AI | Claims workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar"><div class="brand"><span class="brand-mark">S</span><span>SmartClaim<small>AI WORKSPACE</small></span></div>
+    <nav><a class="active" href="#overview">▦ &nbsp; Overview</a><a href="#claims">▤ &nbsp; Claims</a><a href="#intake">＋ &nbsp; New claim</a><a href="#policy">⌕ &nbsp; Policy assistant</a></nav>
+    <div class="side-note"><span class="live-dot"></span> Human review always required</div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">CLAIMS OPERATIONS</p><h1>Claims workspace</h1><p class="muted">Review incoming claims and AI generated preliminary assessments.</p></div><button class="primary" onclick="document.querySelector('#intake').scrollIntoView({behavior:'smooth'})">＋ New claim</button></header>
+    <section id="overview" class="metrics" aria-label="Dashboard metrics"></section>
+    <div class="columns">
+      <section class="panel" id="intake"><div class="panel-head"><div><p class="eyebrow">INTAKE</p><h2>Create a claim</h2></div><span class="step-tag">01 / INTAKE</span></div>
+        <form id="claim-form" class="form-grid"><label>Claim number<input name="claim_number" required placeholder="CLM-2026-001"></label><label>Policy number<input name="policy_number" placeholder="POL-2026-1001"></label><label>Claimant name<input name="claimant_name" placeholder="Customer name"></label><label>Incident type<input name="incident_type" placeholder="Hospitalization"></label><label>Incident date<input name="incident_date" type="date"></label><label>Requested amount (₹)<input name="requested_amount" type="number" min="0" step="0.01"></label><label class="full">Description<textarea name="description" rows="3" placeholder="Briefly describe the claim"></textarea></label><button class="primary" type="submit">Create claim</button><span id="intake-message" class="form-message"></span></form>
+      </section>
+      <section class="panel" id="policy"><div class="panel-head"><div><p class="eyebrow">POLICY LIBRARY</p><h2>Upload a policy</h2></div><span class="step-tag">PDF · MAX 10 MB</span></div>
+        <form id="policy-form" class="upload-box"><input name="file" type="file" accept="application/pdf,.pdf" required><button class="secondary" type="submit">Index policy</button><span id="policy-message" class="form-message"></span></form>
+        <div class="divider"></div><h3>Ask the policy</h3><form id="question-form" class="question-form"><input name="question" required placeholder="What documents are required for a claim?"><button class="icon-button" aria-label="Ask question">↗</button></form><div id="answer" class="answer muted">Answers include citations from indexed policy pages.</div>
+      </section>
+    </div>
+    <section id="claims" class="panel claims-panel"><div class="panel-head"><div><p class="eyebrow">WORK QUEUE</p><h2>Claims</h2></div><button class="secondary" id="refresh">Refresh</button></div><div id="claim-list" class="claim-list"></div></section>
+    <section id="detail" class="panel detail-panel hidden"><div class="panel-head"><div><p class="eyebrow">CLAIM FILE</p><h2 id="detail-title">Claim details</h2></div><button class="icon-button" id="close-detail" aria-label="Close details">×</button></div><div id="claim-detail"></div></section>
+    <footer>SmartClaim AI provides preliminary assistance. An authorized human reviewer makes every final decision.</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body></html>
